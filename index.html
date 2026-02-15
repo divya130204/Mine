@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Anniversary 💕</title>
+    <style>
+        @import url(https://fonts.googleapis.com/css?family=Work+Sans:300,600);
+        body { 
+            font-size: 20px; 
+            font-family: 'Work Sans', sans-serif; 
+            color: #333; 
+            font-weight: 300; 
+            text-align: center; 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); 
+            padding: 20px; 
+            min-height: 100vh;
+        }
+        h1 { font-weight: 300; margin: 0; padding: 20px; font-size: 28px; background: #d63384; color: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(214,51,132,0.3); }
+        .score { font-size: 24px; font-weight: bold; color: #d63384; margin: 20px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .quiz-container { max-width: 600px; margin: 0 auto; }
+        .question { font-size: 28px; margin: 30px 0 20px; color: #721b42; padding: 20px; background: rgba(255,255,255,0.9); border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .answers { margin-bottom: 20px; text-align: left; display: inline-block; }
+        .answers label { 
+            display: block; margin: 15px 0; padding: 15px; 
+            background: rgba(255,255,255,0.9); border-radius: 12px; 
+            cursor: pointer; transition: all 0.3s; border: 2px solid transparent;
+            font-size: 18px;
+        }
+        .answers label:hover { background: rgba(255,255,255,1); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .answers input:checked + span { color: #d63384; font-weight: bold; }
+        button { 
+            font-family: 'Work Sans', sans-serif; font-size: 20px; 
+            background: #d63384; color: #fff; border: 0; border-radius: 12px; 
+            padding: 15px 40px; cursor: pointer; margin: 10px; 
+            transition: all 0.3s; box-shadow: 0 5px 15px rgba(214,51,132,0.3);
+        }
+        button:hover { background: #c51f6e; transform: translateY(-2px); }
+        button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+        .feedback { 
+            font-size: 32px; margin: 30px 0; padding: 30px; 
+            border-radius: 20px; min-height: 100px; display: flex; 
+            align-items: center; justify-content: center; font-weight: bold;
+        }
+        .correct { background: rgba(50,205,50,0.2); color: #228B22; border: 3px solid #32CD32; }
+        .wrong { background: rgba(220,20,60,0.2); color: #DC143C; border: 3px solid #FF4444; animation: shake 0.5s; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+        
+        /* ✨ FINAL LOVE MESSAGE */
+        #final-love { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: linear-gradient(135deg, #ff1744, #d500f9, #ff9a9e); 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 10000; opacity: 0; visibility: hidden; transition: all 1s ease-out;
+        }
+        #final-love.show { opacity: 1; visibility: visible; }
+        .love-text { 
+            font-size: 80px; font-weight: 600; color: white; 
+            text-shadow: 0 0 30px rgba(255,255,255,0.8); margin: 20px;
+            animation: heartbeat 2s infinite;
+        }
+        .love-you { font-size: 120px; color: #fff; text-shadow: 3px 3px 0 #ff1744, 6px 6px 0 #d500f9; }
+        @keyframes heartbeat { 
+            0%, 100% { transform: scale(1); } 
+            50% { transform: scale(1.1); } 
+        }
+        .hearts-explosion-final { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+        .heart-final { 
+            position: absolute; font-size: 30px; 
+            animation: explodeFinal 3s linear forwards;
+        }
+        @keyframes explodeFinal { 
+            0% { transform: scale(0) rotate(0deg); opacity: 1; } 
+            100% { transform: scale(2) translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        #results { font-size: 36px; margin-top: 40px; padding: 40px; background: rgba(255,255,255,0.95); border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+        .love-quotes { 
+            background: linear-gradient(135deg, #ff6b9d, #c44569); 
+            color: white; padding: 40px; margin: 20px 0; border-radius: 25px; 
+            box-shadow: 0 20px 40px rgba(255,107,157,0.4);
+            animation: fadeInUp 1s ease-out;
+        }
+        .love-quote { 
+            font-size: 28px; font-style: italic; margin: 30px 0; 
+            opacity: 0; animation: fadeInQuote 2s ease-out forwards;
+        }
+        .quote-author { font-size: 20px; opacity: 0.9; margin-top: 10px; }
+        @keyframes fadeInUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeInQuote { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .heart { position: absolute; color: #ff69b4; font-size: 24px; animation: float 6s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100px) rotate(360deg); opacity: 0; } }
+        .progress { margin: 20px 0; font-size: 18px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <h1>💕 One Beautiful Year My Love 💕</h1>
+    <div class="score" id="score">Score: 0/0</div>
+    <div class="progress" id="progress"></div>
+    
+    <div class="quiz-container">
+        <div id="question-container">
+            <div id="question" class="question"></div>
+            <div id="answers" class="answers"></div>
+        </div>
+        
+        <div id="feedback" class="feedback" style="display:none;"></div>
+        <button id="next-btn" style="display:none;">Next Question ➡️</button>
+        <div id="results" style="display:none;"></div>
+        <div id="love-quotes" style="display:none;" class="love-quotes"></div>
+    </div>
+
+    <!-- ✨ FINAL "LOVE YOU" FULLSCREEN -->
+    <div id="final-love">
+        <div class="hearts-explosion-final" id="hearts-explosion-final"></div>
+        <div class="love-text"><i>One Last Surprise💛</i></div>
+        <div class="love-you"><i>LOVE YOU AS ALWAYS🌍😘</i></div>
+        <div class="love-text"></div>
+        <button onclick="location.reload()" style="font-size: 24px; padding: 20px 50px; margin-top: 40px;">Play Again My Love 💖</button>
+    </div>
+
+    <script>
+        // All elements
+        const questionEl = document.getElementById('question');
+        const answersEl = document.getElementById('answers');
+        const nextBtn = document.getElementById('next-btn');
+        const feedbackEl = document.getElementById('feedback');
+        const resultsEl = document.getElementById('results');
+        const loveQuotesEl = document.getElementById('love-quotes');
+        const finalLoveEl = document.getElementById('final-love');
+        const scoreEl = document.getElementById('score');
+        const progressEl = document.getElementById('progress');
+
+        const myQuestions = [
+            {
+                question: "When did I first fell for you? 💖",
+                answers: { a: "Jan 26 💖", b: "Dec 23 💕", c: "Feb 15 ❤️", d: "Jan 21 💝" },
+                correctAnswer: "b"
+            },
+            {
+                question: "What's my favorite memory of us? 📸",
+                answers: { a: "Our first kiss 🌹", b: "That rainy day cuddle ☔", c: "Beach walk 🏖️", d: "Late-night talks 🌙" },
+                correctAnswer: "d"
+            },
+            {
+                question: "What is the first thing that you bought me? ❤️",
+                answers: { a: "Bracellet 😻", b: "Chocolate 🍫", c: "Dress 🌟", d: "Never Gifted 💫" },
+                correctAnswer: "a"
+            },
+            {
+                question: "what is the most embarssing moment of us? ",
+                answers: { a: "In bus when when we travelled to marthamali temple 😜", b: "In metro station 🤗", c: "In bus when we missed our stoping 😂", d: "Non of the above ✨" },
+                correctAnswer: "c"
+            },
+            {
+                question: "Favorite spot we love? 🍽️",
+                answers: { a: "Home 🏠", b: "Park 💐", c: "Theater 🚗", d: "Temple 🌸" },
+                correctAnswer: "d"
+            },
+            {
+                question: "Remember this moment? 📸", 
+                image: "your-photo.jpeg",
+                answers: { a: "Brookfield", b: "Birthday", c: "Nexus", d: "Mahabalipuram" },
+                correctAnswer: "c"
+            }
+        ];
+
+        const loveQuotes = [
+            "The best thing to hold onto in life is each other.😘",
+            "I love you not only for what you are, but for what I am when I am with you.😍",
+            "Grow old along with me; the best is yet to be.💞",
+            "Whatever our souls are made of, You and Me are the same.💕",
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function updateScore() {
+            scoreEl.textContent = `Score: ${score}/${currentQuestion}`;
+            progressEl.textContent = `Question ${currentQuestion + 1} of ${myQuestions.length}`;
+        }
+
+        function createHeartExplosion() {
+            for(let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.style.cssText = `
+                    position: absolute; left: 50%; top: 50%; 
+                    color: #ff69b4; font-size: 24px; 
+                    pointer-events: none; z-index: 1000;
+                    animation: explode 2s forwards;
+                `;
+                heart.innerHTML = ['💖','💕','💗','💝'][Math.floor(Math.random()*4)];
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        function createFinalHeartExplosion() {
+            const container = document.getElementById('hearts-explosion-final');
+            for(let i = 0; i < 100; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-final';
+                heart.innerHTML = ['💖','💕','💗','💝','❤️','💘'][Math.floor(Math.random()*6)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 1 + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }
+        }
+
+        function showQuestion() {
+            const q = myQuestions[currentQuestion];
+            
+            if (q.image) {
+                questionEl.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <img src="${q.image}" style="max-width: 100%; max-height: 300px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: block; margin: 0 auto;">
+                    </div>
+                    <div>${q.question}</div>
+                `;
+            } else {
+                questionEl.innerHTML = q.question;
+            }
+            
+            answersEl.innerHTML = '';
+            for (let letter in q.answers) {
+                const label = document.createElement('label');
+                label.innerHTML = `
+                    <input type="radio" name="answer" value="${letter}">
+                    <span style="margin-left: 10px;">${letter.toUpperCase()}: ${q.answers[letter]}</span>
+                `;
+                label.style.cssText = `
+                    display: block; margin: 15px 0; padding: 15px; 
+                    background: rgba(255,255,255,0.9); border-radius: 12px; 
+                    cursor: pointer; transition: all 0.3s; border: 2px solid transparent;
+                    font-size: 18px;
+                `;
+                answersEl.appendChild(label);
+            }
+            
+            feedbackEl.style.display = 'none';
+            nextBtn.style.display = 'none';
+            resultsEl.style.display = 'none';
+            loveQuotesEl.style.display = 'none';
+            finalLoveEl.classList.remove('show');
+            
+            updateScore();
+        }
+
+        function showFeedback(isCorrect) {
+            if (isCorrect) {
+                score++;
+                feedbackEl.innerHTML = 'PERFECT!💛';
+                feedbackEl.className = 'feedback correct';
+                createHeartExplosion();
+            } else {
+                feedbackEl.innerHTML = 'I WILL KILL YOU KARTHI😈';
+                feedbackEl.className = 'feedback wrong';
+            }
+            feedbackEl.style.display = 'flex';
+            nextBtn.style.display = 'inline-block';
+            updateScore();
+        }
+
+        function showLoveQuotesAndResults() {
+            const percentage = Math.round((score / myQuestions.length) * 100);
+            let message = percentage === 100 ? '💑 PERFECT SOULMATES! 💑' : 
+                         percentage >= 80 ? '💕 TRUE LOVE! 💕' : 
+                         percentage >= 60 ? '❤️ GOOD MATCH! ❤️' : '😅 Room for more romance! 😅';
+            
+            questionEl.parentElement.style.display = 'none';
+            feedbackEl.style.display = 'none';
+            nextBtn.style.display = 'none';
+            
+            resultsEl.innerHTML = `
+                <div style="font-size: 42px; margin-bottom: 20px;">${message}</div>
+                <div style="font-size: 28px; margin-bottom: 30px;">Final Score: ${score} / ${myQuestions.length} (${percentage}%)</div>
+            `;
+            resultsEl.style.display = 'block';
+            
+            loveQuotesEl.innerHTML = '<h2 style="font-size: 32px; margin-bottom: 30px;">💖 Love Quotes for You 💖</h2>';
+            loveQuotes.forEach((quote, index) => {
+                const quoteDiv = document.createElement('div');
+                quoteDiv.className = 'love-quote';
+                quoteDiv.style.animationDelay = `${index * 0.3}s`;
+                quoteDiv.innerHTML = `<span>${quote.split(' - ')[0]}</span><div class="quote-author">${quote.split(' - ')[1]}</div>`;
+                loveQuotesEl.appendChild(quoteDiv);
+            });
+            loveQuotesEl.style.display = 'block';
+        }
+
+        // ✨ FINAL LOVE YOU ANIMATION (3 seconds after quotes)
+        function showFinalLove() {
+            setTimeout(() => {
+                showLoveQuotesAndResults();
+                setTimeout(() => {
+                    // Hide everything
+                    document.querySelector('.quiz-container').style.display = 'none';
+                    
+                    // Show FULLSCREEN LOVE YOU
+                    createFinalHeartExplosion();
+                    finalLoveEl.classList.add('show');
+                }, 4000); // 4 seconds after quiz ends
+            }, 1000);
+        }
+
+        // Event listeners
+        nextBtn.onclick = function() {
+            currentQuestion++;
+            if (currentQuestion < myQuestions.length) {
+                showQuestion();
+            } else {
+                showFinalLove(); // ✨ Triggers the LOVE YOU sequence
+            }
+        };
+
+        answersEl.addEventListener('change', function(e) {
+            if (e.target.name === 'answer') {
+                const selected = e.target.value;
+                const correct = myQuestions[currentQuestion].correctAnswer;
+                setTimeout(() => showFeedback(selected === correct), 300);
+            }
+        });
+
+        // Floating hearts
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.style.cssText = `
+                position: fixed; left: ${Math.random()*100}vw; top: 100vh;
+                color: #ff69b4; font-size: 24px; pointer-events: none; z-index: -1;
+                animation: float 6s linear forwards;
+            `;
+            heart.innerHTML = '💖';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 800);
+
+        // Start quiz
+        showQuestion();
+    </script>
+</body>
+</html>
